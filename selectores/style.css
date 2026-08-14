@@ -1,0 +1,157 @@
+
+    /* ==========================================================================
+       ESTILOS BASE DEL LIENZO
+       ========================================================================== */
+    body {
+      font-family: 'Segoe UI', Roboto, sans-serif;
+      background-color: #f4f6f9;
+      color: #333333;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .encabezado {
+      text-align: center;
+      max-width: 700px;
+    }
+
+    .tarjeta-seccion {
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      padding: 30px;
+      width: 100%;
+      max-width: 750px;
+      box-sizing: border-box;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #2c3e50;
+      border-bottom: 2px solid #ecf0f1;
+      padding-bottom: 10px;
+    }
+
+    p.explicacion {
+      color: #7f8c8d;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    /* Elementos visuales para las pruebas en el HTML */
+    .caja-demo {
+      padding: 15px;
+      margin: 10px 0;
+      background-color: #f8f9fa;
+      border: 1px dashed #cccccc;
+      border-radius: 6px;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border: 1px solid #ddd;
+      background: #fff;
+      cursor: pointer;
+      border-radius: 4px;
+      margin-right: 5px;
+    }
+
+    /* ==========================================================================
+       1. SECCIÓN: COMBINADORES LÓGICOS (:is, :where)
+       ========================================================================== */
+    
+    /* Por defecto, los títulos dentro de estas secciones tienen color base negro */
+    .seccion-a h3, .seccion-b h3, .seccion-c h3 {
+      color: #000000;
+    }
+
+    /* 👇 DESCOMENTAR PARA PROBAR: El agrupador inteligente (:is)
+       En lugar de escribir tres líneas separadas por comas, agrupamos los padres.
+       Lógica: "Buscá si el elemento es un h3 Y ADEMÁS está metido dentro de (.seccion-a O .seccion-b O .seccion-c)" */
+    /*
+    :is(.seccion-a, .seccion-b, .seccion-c) h3 {
+      color: #e74c3c; 
+      text-decoration: underline;
+    }
+    */
+
+
+    /* ==========================================================================
+       2. SECCIÓN: EL SELECTOR DE NEGACIÓN (:not)
+       ========================================================================== */
+    /*
+     Estilo base para todos los ítems de la lista */
+   /*
+     .lista-prueba li {
+      padding: 6px;
+      color: #333333;
+    }
+*/
+    /* 👇 DESCOMENTAR PARA PROBAR: Excluir elementos específicos (:not)
+       Lógica: "Pintá de verde todos los <li> de la lista, EXCEPTO los que tengan la clase .deshabilitado" */
+  /*
+    .lista-prueba li:not(.deshabilitado) {
+      color: #27ae60;
+      font-weight: bold;
+    }
+  */
+
+
+    /* ==========================================================================
+       3. SECCIÓN: EL SELECTOR PADRE RELACIONAL (:has) - ¡SÚPER POTENTE!
+       ========================================================================== */
+    
+    /* Estilo base de la tarjeta contenedora */
+    /*
+    .tarjeta-producto {
+      border: 2px solid #bdc3c7;
+      padding: 20px;
+      border-radius: 8px;
+      background-color: #ffffff;
+      transition: all 0.3s ease;
+    }
+*/
+    /* 👇 DESCOMENTAR REGLA 3A PARA PROBAR: Selección basada en contenido hijo
+       Lógica: "Seleccioná y ponele borde rojo a la .tarjeta-producto, SÓLO SI tiene un botón destacado (.btn-alerta) en su interior" */
+    /*
+    .tarjeta-producto:has(.btn-alerta) {
+      border-color: #e74c3c;
+      background-color: #fdf2f2;
+    }
+    */
+
+    /* 👇 DESCOMENTAR REGLA 3B PARA PROBAR: Controlar estados de formularios sin JS
+       Lógica: "Mirá la .tarjeta-producto. SI TIENE un input de tipo checkbox que esté marcado (:checked), 
+       entonces cambiá el color de fondo de la tarjeta completa a verde" */
+    /*
+    .tarjeta-producto:has(input[type="checkbox"]:checked) {
+      background-color: #d4edda;
+      border-color: #28a745;
+    }
+    */
+
+
+    /* ==========================================================================
+       4. SECCIÓN: SELECCIÓN ESTRUCTURAL AVANZADA (:nth-child con "of")
+       ========================================================================== */
+    
+    .grupo-articulos p {
+      margin: 5px 0;
+      padding: 5px;
+    }
+
+    /* 👇 DESCOMENTAR PARA PROBAR: El filtrado avanzado con 'of'
+       Lógica tradicional: :nth-child(2) buscaría el segundo elemento sin importar qué es.
+       Lógica moderna con 'of': "Buscá dentro del contenedor y seleccioná el SEGUNDO elemento que cumpla estrictamente con tener la clase .importante" */
+    /*
+    .grupo-articulos p:nth-child(2 of .importante) {
+      background-color: #f1c40f;
+      font-weight: bold;
+      border-left: 4px solid #d35400;
+    }
+    */
+
+  

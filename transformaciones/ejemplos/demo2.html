@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="demo2.css">
+  <title>Showcase de Transformaciones CSS (2D y 3D) - 7mo Año</title>
+  
+</head>
+<body>
+
+  <div class="header">
+    <h1>🚀 Showcase de Transformaciones CSS</h1>
+    <p>Pasen el cursor sobre cada tarjeta para ver la potencia de las transformaciones 2D y 3D en tiempo real (exclusivamente con la propiedad <code>transform</code> y <code>:hover</code>).</p>
+    <span class="badge">7mo Año - Educación Técnica | Informática</span>
+  </div>
+
+  <div class="grid-container">
+
+    <!-- Tarjeta 1: Combo 2D -->
+    <div class="card">
+      <h2>1. Combo Múltiple 2D</h2>
+      <p class="desc">Combina traslación, rotación plana y escalado en una sola regla de CSS.</p>
+      <div class="stage">
+        <div class="box-combo demo-target">
+          ¡Hover me!
+        </div>
+      </div>
+      <div class="code-tag">.caja:hover {
+  transform: translate(25px, -15px) 
+             rotate(45deg) 
+             scale(1.25);
+}</div>
+    </div>
+
+    <!-- Tarjeta 2: Flip Card -->
+    <div class="card">
+      <h2>2. Tarjeta Holograma 3D (Flip)</h2>
+      <p class="desc">Giro de 180° en el eje Y utilizando <code>backface-visibility: hidden</code> para ocultar la cara posterior.</p>
+      <div class="stage">
+        <div class="flip-card demo-target">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <span style="font-size:2rem;">🎴</span>
+              <span style="font-weight:bold; margin-top:5px;">Frente</span>
+            </div>
+            <div class="flip-back">
+              <span style="font-size:2rem;">⚡</span>
+              <span style="font-weight:bold; margin-top:5px;">¡Reverso 3D!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="code-tag">.tarjeta:hover {
+  transform: rotateY(180deg) scale(1.1);
+}
+/* Oculta la cara trasera al girar */
+backface-visibility: hidden;</div>
+    </div>
+
+    <!-- Tarjeta 3: Inclinación 3D (RotateX) -->
+    <div class="card">
+      <h2>3. Rotación Persiana 3D</h2>
+      <p class="desc">Giro sobre el eje horizontal X combinado con un avance en el eje de profundidad Z.</p>
+      <div class="stage">
+        <div class="box-3d-x demo-target">
+          <span>Eje X + Z</span>
+          <span style="font-size: 0.75rem; opacity: 0.8;">(Volumen 3D)</span>
+        </div>
+      </div>
+      <div class="code-tag">.caja:hover {
+  transform: rotateX(65deg) 
+             translateZ(40px) 
+             scale(1.15);
+}</div>
+    </div>
+
+    <!-- Tarjeta 4: Desplazamiento Parallax Z -->
+    <div class="card">
+      <h2>4. Capas en Profundidad (TranslateZ)</h2>
+      <p class="desc">La tarjeta rota en 3D mientras el texto interno se "despega" hacia adelante en el eje Z.</p>
+      <div class="stage">
+        <div class="parallax-card demo-target">
+          <span>¡Despegue! 🚀</span>
+        </div>
+      </div>
+      <div class="code-tag">/* Tarjeta */
+.card:hover { transform: rotateX(25deg) rotateY(-25deg); }
+/* Texto interno */
+.card:hover span { transform: translateZ(60px); }</div>
+    </div>
+
+    <!-- Tarjeta 5: Deformación / Skew -->
+    <div class="card">
+      <h2>5. Deformación Plana (Skew)</h2>
+      <p class="desc">Inclinación y distorsión de los ángulos de los ejes X e Y simultáneamente.</p>
+      <div class="stage">
+        <div class="skew-box demo-target">
+          ¡Skew!
+        </div>
+      </div>
+      <div class="code-tag">.caja:hover {
+  transform: skewX(-20deg) 
+             skewY(10deg) 
+             scale(1.2);
+}</div>
+    </div>
+
+    <!-- Tarjeta 6: Transform Origin -->
+    <div class="card">
+      <h2>6. Punto de Anclaje (Transform-Origin)</h2>
+      <p class="desc">El punto blanco fija el eje de rotación en la esquina superior izquierda (<code>top left</code>).</p>
+      <div class="stage">
+        <div class="origin-box demo-target">
+          <span>Eje Fijo</span>
+          <span style="font-size:0.75rem; opacity:0.8;">(Top Left)</span>
+        </div>
+      </div>
+      <div class="code-tag">.caja { transform-origin: top left; }
+.caja:hover {
+  transform: rotate(45deg) scale(1.15);
+}</div>
+    </div>
+
+  </div>
+
+</body>
+</html>

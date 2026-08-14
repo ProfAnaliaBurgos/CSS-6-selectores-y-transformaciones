@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="demo.css">
+  <title>Showcase Explosivo de Transformaciones CSS - 7mo Año</title>
+  
+</head>
+<body>
+
+  <div class="header">
+    <h1>🚀 Showcase Explosivo de Transformaciones CSS</h1>
+    <p>Pasen el cursor (o toquen) sobre cada experimento para ver la potencia de las transformaciones 2D/3D combinadas, animaciones y aceleración por hardware.</p>
+    <span class="badge">7mo Año - Educación Técnica | Informática</span>
+  </div>
+
+  <div class="grid-container">
+
+    <!-- Tarjeta 1: Cubo 3D -->
+    <div class="card">
+      <h2>1. Cubo 3D Interactivo</h2>
+      <p class="desc">Demuestra el uso de <code>preserve-3d</code>, <code>perspective</code> y rotación axial múltiple en las 6 caras.</p>
+      <div class="stage">
+        <div class="cube-container">
+          <div class="cube">
+            <div class="face face-front">1</div>
+            <div class="face face-back">2</div>
+            <div class="face face-right">3</div>
+            <div class="face face-left">4</div>
+            <div class="face face-top">5</div>
+            <div class="face face-bottom">6</div>
+          </div>
+        </div>
+      </div>
+      <div class="code-tag">transform: rotateX(360deg) rotateY(360deg) scale(1.3);
+transform-style: preserve-3d;</div>
+    </div>
+
+    <!-- Tarjeta 2: Flip Card -->
+    <div class="card">
+      <h2>2. Tarjeta Holograma 3D (Flip)</h2>
+      <p class="desc">Giro de 180° en el eje Y utilizando <code>backface-visibility: hidden</code> para ocultar el reverso.</p>
+      <div class="stage">
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <span style="font-size:2rem;">🎴</span>
+              <span style="font-weight:bold; margin-top:5px;">Frente</span>
+            </div>
+            <div class="flip-back">
+              <span style="font-size:2rem;">⚡</span>
+              <span style="font-weight:bold; margin-top:5px;">¡Reverso 3D!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="code-tag">transform: rotateY(180deg) scale(1.1);
+backface-visibility: hidden;</div>
+    </div>
+
+    <!-- Tarjeta 3: Tilt / Parallax -->
+    <div class="card">
+      <h2>3. Inclinación 3D Parallax (Tilt)</h2>
+      <p class="desc">Combina <code>rotateX</code>, <code>rotateY</code> y desplaza el texto interno en la profundidad <code>translateZ</code>.</p>
+      <div class="stage">
+        <div class="tilt-card">
+          <span>¡Efecto 3D! 🚀</span>
+        </div>
+      </div>
+      <div class="code-tag">/* Tarjeta */ transform: rotateX(25deg) rotateY(-25deg);
+/* Texto interno */ transform: translateZ(50px);</div>
+    </div>
+
+    <!-- Tarjeta 4: Anillos / Vórtex -->
+    <div class="card">
+      <h2>4. Vórtex de Rotación Compuesta</h2>
+      <p class="desc">Tres elementos concéntricos transformándose en direcciones opuestas con escalas dinámicas.</p>
+      <div class="stage">
+        <div class="vortex-box">
+          <div class="ring ring-1"></div>
+          <div class="ring ring-2"></div>
+          <div class="ring ring-3"></div>
+        </div>
+      </div>
+      <div class="code-tag">.ring-1:hover { transform: scale(1.3) rotate(180deg); }
+.ring-2:hover { transform: scale(0.6) rotate(-180deg); }</div>
+    </div>
+
+    <!-- Tarjeta 5: Deformación / Skew -->
+    <div class="card">
+      <h2>5. Deformación Elástica (Skew & Pop)</h2>
+      <p class="desc">Distorsión de ángulos con <code>skewX</code> y <code>skewY</code> con rebote elástico mediante bezier.</p>
+      <div class="stage">
+        <div class="skew-box">
+          ¡Deformar!
+        </div>
+      </div>
+      <div class="code-tag">transform: skewX(-20deg) skewY(10deg) scale(1.25);
+transition-timing-function: cubic-bezier(...);</div>
+    </div>
+
+    <!-- Tarjeta 6: Transform Origin -->
+    <div class="card">
+      <h2>6. Punto de Anclaje (Transform-Origin)</h2>
+      <p class="desc">El punto blanco fija el eje de rotación en la esquina superior izquierda (<code>top left</code>).</p>
+      <div class="stage">
+        <div class="origin-box">
+          <span>Punto Fijo</span>
+          <span style="font-size:0.7rem; opacity:0.8;">(Top Left)</span>
+        </div>
+      </div>
+      <div class="code-tag">transform-origin: top left;
+transform: rotate(45deg) scale(1.15);</div>
+    </div>
+
+  </div>
+
+</body>
+</html>

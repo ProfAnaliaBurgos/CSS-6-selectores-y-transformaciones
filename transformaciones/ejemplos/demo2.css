@@ -1,0 +1,331 @@
+
+    /* ==========================================
+       VARIABLES Y ESTILOS BASE
+       ========================================== */
+    :root {
+      --bg-dark: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.7);
+      --accent-neon: #38bdf8;
+      --accent-pink: #f43f5e;
+      --accent-purple: #a855f7;
+      --accent-green: #22c55e;
+      --accent-gold: #eab308;
+      --text-light: #f8fafc;
+      --text-sub: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      min-height: 100vh;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(168, 85, 247, 0.15) 0%, transparent 40%);
+    }
+
+    .header {
+      text-align: center;
+      max-width: 900px;
+      margin-bottom: 40px;
+    }
+
+    .header h1 {
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, var(--accent-neon), var(--accent-purple), var(--accent-pink));
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+
+    .header p {
+      color: var(--text-sub);
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent-neon);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      margin-top: 15px;
+    }
+
+    /* GRID CONTENEDOR DE EJEMPLOS */
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 30px;
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: border-color 0.3s;
+    }
+
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      color: var(--text-light);
+      margin-bottom: 6px;
+      width: 100%;
+      text-align: left;
+    }
+
+    .card p.desc {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      margin-bottom: 20px;
+      width: 100%;
+      text-align: left;
+      min-height: 40px;
+    }
+
+    /* ÁREA DE DEMOSTRACIÓN */
+    .stage {
+      width: 100%;
+      height: 220px;
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 12px;
+      border: 1px dashed rgba(255, 255, 255, 0.15);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      perspective: 800px; /* Perspectiva para los contenedores de elementos 3D */
+    }
+
+    /* BARRA DE CÓDIGO CSS ASOCIADA */
+    .code-tag {
+      margin-top: 15px;
+      width: 100%;
+      background: #090d16;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.78rem;
+      color: var(--accent-neon);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+
+    /* Regla general de transición suave para la demostración de transformaciones al hover */
+    .demo-target {
+      transition: transform 0.5s ease;
+      cursor: pointer;
+    }
+
+
+    /* ==========================================================================
+       EJEMPLO 1: COMBO MÚLTIPLE 2D (Translate + Rotate + Scale)
+       ========================================================================== */
+    .box-combo {
+      width: 110px;
+      height: 110px;
+      background: linear-gradient(135deg, var(--accent-neon), #0284c7);
+      border-radius: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      color: white;
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3);
+    }
+
+    .box-combo:hover {
+      transform: translate(25px, -15px) rotate(45deg) scale(1.25);
+    }
+
+
+    /* ==========================================================================
+       EJEMPLO 2: TARJETA HOLOGRAMA FLIP 3D (RotateY + Backface-Visibility)
+       ========================================================================== */
+    .flip-card {
+      width: 140px;
+      height: 160px;
+      perspective: 1000px;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.8s ease;
+      transform-style: preserve-3d;
+    }
+
+    .flip-card:hover .flip-inner {
+      transform: rotateY(180deg) scale(1.1);
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+
+    .flip-front {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 2px solid var(--accent-pink);
+      color: var(--accent-pink);
+    }
+
+    .flip-back {
+      background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple));
+      color: white;
+      transform: rotateY(180deg);
+    }
+
+
+    /* ==========================================================================
+       EJEMPLO 3: EFECTO VENTANA PERSA (RotateX + Depth 3D)
+       ========================================================================== */
+    .box-3d-x {
+      width: 150px;
+      height: 100px;
+      background: linear-gradient(135deg, var(--accent-purple), #7e22ce);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-weight: bold;
+      box-shadow: 0 10px 20px rgba(168, 85, 247, 0.3);
+    }
+
+    .box-3d-x:hover {
+      transform: rotateX(65deg) translateZ(40px) scale(1.15);
+    }
+
+
+    /* ==========================================================================
+       EJEMPLO 4: CAPAS DESPLAZADAS EN PROFUNDIDAD (TranslateZ Parallax)
+       ========================================================================== */
+    .parallax-card {
+      width: 160px;
+      height: 110px;
+      background: linear-gradient(135deg, #22c55e, #0d9488);
+      border-radius: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-weight: bold;
+      font-size: 1.05rem;
+      box-shadow: 0 10px 20px rgba(34, 197, 94, 0.2);
+      transform-style: preserve-3d;
+    }
+
+    .parallax-card span {
+      transform: translateZ(0px);
+      transition: transform 0.5s ease;
+    }
+
+    .parallax-card:hover {
+      transform: rotateX(25deg) rotateY(-25deg);
+    }
+
+    .parallax-card:hover span {
+      transform: translateZ(60px) scale(1.2);
+    }
+
+
+    /* ==========================================================================
+       EJEMPLO 5: DEFORMACIÓN Y SESGADO (SkewX & SkewY)
+       ========================================================================== */
+    .skew-box {
+      width: 130px;
+      height: 90px;
+      background: linear-gradient(135deg, var(--accent-gold), #f97316);
+      border-radius: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      color: #0f172a;
+      font-size: 1.1rem;
+    }
+
+    .skew-box:hover {
+      transform: skewX(-20deg) skewY(10deg) scale(1.2);
+    }
+
+
+    /* ==========================================================================
+       EJEMPLO 6: EJE DE ANCLAJE CAMBIANTE (Transform-Origin)
+       ========================================================================== */
+    .origin-box {
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(135deg, #ec4899, #f43f5e);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 0.9rem;
+      font-weight: bold;
+      transform-origin: top left; /* Eje en esquina superior izquierda */
+      position: relative;
+    }
+
+    .origin-box::before {
+      content: '';
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: 10px;
+      height: 10px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #fff;
+    }
+
+    .origin-box:hover {
+      transform: rotate(45deg) scale(1.15);
+    }
+
+  

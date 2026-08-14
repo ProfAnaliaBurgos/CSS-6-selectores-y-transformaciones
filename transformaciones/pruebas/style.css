@@ -1,0 +1,192 @@
+
+    /* ==========================================================================
+       ESTILOS BASE DEL LIENZO
+       ========================================================================== */
+    body {
+      font-family: 'Segoe UI', Roboto, sans-serif;
+      background-color: #f0f3f6;
+      color: #333333;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .encabezado {
+      text-align: center;
+      max-width: 700px;
+    }
+
+    .tarjeta-seccion {
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      padding: 30px;
+      width: 100%;
+      max-width: 750px;
+      box-sizing: border-box;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #2c3e50;
+      border-bottom: 2px solid #ecf0f1;
+      padding-bottom: 10px;
+    }
+
+    p.explicacion {
+      color: #7f8c8d;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    /* Contenedor para centrar los objetos de prueba */
+    .zona-practica {
+      padding: 40px;
+      margin: 20px 0;
+      background-color: #f8f9fa;
+      border: 1px dashed #cccccc;
+      border-radius: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* El objeto base que vamos a transformar en los ejemplos 2D */
+    .caja-objeto {
+      width: 120px;
+      height: 120px;
+      background-color: #3498db;
+      border: 3px solid #2980b9;
+      border-radius: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-weight: bold;
+      font-size: 1.1rem;
+      transition: all 0.5s ease; /* Suaviza el movimiento al descomentar */
+    }
+
+    /* ==========================================================================
+       1. SECCIÓN: TRANSFORMACIONES EN 2D (Ejes X e Y)
+       ========================================================================== */
+    
+    .caja-2d {
+      /* Estado base: Origen en el centro (50% 50%) y sin cambios */
+      transform-origin: center center;
+     /* transform: none;*/
+    }
+
+    /* 👇 SECCIÓN DE PRUEBAS 2D: DESCOMENTAR UNA SOLA REGLA A LA VEZ */
+
+    /* REGLA 1A: Traslación (Mueve 100px a la derecha y 20px hacia arriba) */
+    /*
+    .caja-2d {
+      transform: translate(100px, -20px);
+    }
+    */
+
+    /* REGLA 1B: Rotación (Gira 45 grados en sentido horario) */
+    
+  /* .caja-2d {
+      transform: rotate(45deg);
+    }
+   */
+
+    /* REGLA 1C: Escalado proporcional (Agranda el objeto un 40% de su tamaño) */
+   
+   /* .caja-2d {
+      transform: scale(1.4);
+    }
+    */
+
+    /* REGLA 1D: Sesgado o Deformación (Inclina el eje horizontal 20 grados) */
+    /*
+   .caja-2d {
+      transform: skewX(20deg);
+    }
+    */
+
+    /* REGLA 1E: Punto de Anclaje Alternativo + Rotación
+       Lógica: Cambia el centro de gravedad a la esquina superior izquierda antes de girar */
+    
+   /* .caja-2d {
+      transform-origin: left top;
+      transform: rotate(30deg);
+    }
+   */ 
+
+    /* REGLA 1F: Combo Múltiple (Mueve, escala y gira todo junto en una sola línea) */
+   /* 
+    .caja-2d {
+      transform: translate(50px) scale(2.2) rotate(155deg);
+    }
+    */
+
+
+    /* ==========================================================================
+       2. SECCIÓN: ESPACIO Y PERSPECTIVA 3D (Eje Z)
+       ========================================================================== */
+    
+    /* El contenedor padre debe tener activada la perspectiva obligatoriamente */
+    .escenario-3d {
+      perspective: 200px; /* Distancia del ojo del usuario a la pantalla */
+      perspective-origin: center center;
+    }
+
+    .tarjeta-3d {
+      width: 180px;
+      height: 120px;
+      background-color: #9b59b6;
+      border: 3px solid #8e44ad;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-weight: bold;
+      transition: all 0.6s ease;
+      
+      /* Control de la espalda del elemento */
+      backface-visibility: visible; 
+    }
+
+    /* 👇 SECCIÓN DE PRUEBAS 3D: DESCOMENTAR UNA REGLA A LA VEZ */
+
+    /* REGLA 2A: Rotación en el Eje Y (Gira como una puerta) */
+    /*
+    .tarjeta-3d {
+      transform: rotateY(45deg);
+    }*/
+    
+
+    /* REGLA 2B: Rotación en el Eje X (Gira como una persiana) */
+    
+   /* .tarjeta-3d {
+      transform: rotateX(60deg);
+    }
+    */
+
+    /* REGLA 2C: Traslación en el Eje Z (Avanza hacia los ojos del usuario) */
+    /*
+    .tarjeta-3d:hover {
+      transform: translateZ(50px) rotateY(180deg) scale(2);
+      /*backface-visibility: hidden;*/
+      
+   /* }*/
+    
+    
+
+    /* REGLA 2D: Giro completo de campana (180 grados) ocultando la espalda
+       Lógica: Al girar por completo, se activa 'backface-visibility: hidden' y se vuelve invisible */
+    /*
+    .tarjeta-3d {
+      transform: rotateY(180deg);
+      backface-visibility: hidden;
+    }
+    */
+
+  

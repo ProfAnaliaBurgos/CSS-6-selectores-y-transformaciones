@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Laboratorio Avanzado de Selectores CSS</title>
+  
+</head>
+<body>
+
+  <div class="encabezado">
+    <h1>🔬 Laboratorio de Selectores CSS Avanzados</h1>
+    <p class="instrucciones">
+      Este archivo contiene la lógica estructural compleja de CSS. Abran el código fuente y vayan descomentando las reglas numeradas en los estilos para comprender cómo cambia el comportamiento de los elementos en base a sus relaciones y estados.
+    </p>
+  </div>
+
+  <div class="tarjeta-seccion">
+    <h2>1. Agrupadores Inteligentes (:is)</h2>
+    <p class="explicacion">Evita la repetición de código al agrupar selectores largos o repetitivos en una sola línea compacta.</p>
+    
+    <div class="caja-demo seccion-a">
+      <h3>Título en Sección A</h3>
+    </div>
+    <div class="caja-demo seccion-b">
+      <h3>Título en Sección B</h3>
+    </div>
+    <div class="caja-demo seccion-c">
+      <h3>Título en Sección C</h3>
+    </div>
+  </div>
+
+  <div class="tarjeta-seccion">
+    <h2>2. Selector de Negación (:not)</h2>
+    <p class="explicacion">Aplica estilos a un grupo de elementos pero excluye de forma explícita a los que cumplan una condición o tengan una clase específica.</p>
+    
+    <div class="caja-demo">
+      <ul class="lista-prueba">
+        <li>Item Activo 1 (Debería cambiar a verde)</li>
+        <li class="deshabilitado">Item Deshabilitado (Debe quedarse gris/normal)</li>
+        <li>Item Activo 2 (Debería cambiar a verde)</li>
+        <li class="deshabilitado">Otro ítem deshabilitado de la lista</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tarjeta-seccion">
+    <h2>3. El Selector Padre (:has)</h2>
+    <p class="explicacion">Históricamente, CSS solo podía afectar a los elementos hacia abajo (hijos). Con :has() podemos cambiar el estilo del contenedor "padre" dependiendo de lo que ocurra o exista en su interior.</p>
+    
+    <div class="tarjeta-producto" style="margin-bottom: 15px;">
+      <p><strong>Tarjeta Producto A:</strong> Contiene un botón común estándar.</p>
+      <button class="btn">Botón Común</button>
+    </div>
+
+    <div class="tarjeta-producto" style="margin-bottom: 15px;">
+      <p><strong>Tarjeta Producto B:</strong> Contiene un botón con clase de alerta.</p>
+      <button class="btn btn-alerta">⚠️ Botón Alerta</button>
+    </div>
+
+    <div class="tarjeta-producto">
+      <p><strong>Tarjeta de Configuración C:</strong> Cambia de color dinámicamente si activás el casillero (Checkbox) de abajo.</p>
+      <label>
+        <input type="checkbox"> Marcar para activar modo completado
+      </label>
+    </div>
+  </div>
+
+  <div class="tarjeta-seccion">
+    <h2>4. Posicionamiento con Filtro Integrado (:nth-child de clase)</h2>
+    <p class="explicacion">Permite encontrar un elemento en una posición específica, pero contando únicamente los que pertenezcan a una clase determinada, ignorando el resto.</p>
+    
+    <div class="caja-demo grupo-articulos">
+      <p>Párrafo común (Posición 1)</p>
+      <p class="importante">Párrafo Importante (Primer .importante / Posición 2)</p>
+      <p>Párrafo común (Posición 3)</p>
+      <p class="importante">Párrafo Importante (Segundo .importante / Posición 4) 👈 ¡Este debería resaltar!</p>
+      <p>Párrafo común (Posición 5)</p>
+    </div>
+  </div>
+
+</body>
+</html>
